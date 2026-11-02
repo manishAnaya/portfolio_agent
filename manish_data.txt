@@ -1,116 +1,383 @@
-MANISH KUMAR AGRAHARI - PORTFOLIO DATA
+# MANISH KUMAR AGRAHARI – AI ENGINEER PORTFOLIO KNOWLEDGE BASE
 
-PERSONAL INFO:
-Name: Manish Kumar Agrahari
-Title: Flutter Developer, Exploring AI and GenAI
-Email: manish.ag555@gmail.com
-Phone: +91 70070 33600
-Location: Bengaluru, Karnataka, India
-LinkedIn: linkedin.com/in/manish-kumar-agrahari-18361a177
-GitHub: github.com/manishAnaya
-Portfolio: manish-portfolio-lake-delta.vercel.app
-Experience: 5+ years
-Apps Shipped: 10+ production apps
-Companies Worked: 3
+## 1. PROFESSIONAL IDENTITY
 
-ABOUT:
-Manish Kumar Agrahari is a Flutter developer with 5+ years of experience shipping cross-platform mobile applications across fintech, edtech, e-commerce, and enterprise domains. He is currently building AI-powered products at Finva Tech Pvt Ltd in Bengaluru and actively upskilling in Generative AI with certifications from GUVI, Scaler, and OutSkill. Manish cares deeply about clean architecture, great user experience, and writing code that scales.
+**Name:** Manish Kumar Agrahari
 
-SKILLS:
-Mobile Development: Flutter, Dart, Android, iOS, Cross-Platform Development
-State Management: Riverpod, Provider, BLoC, GetX
-Architecture: Clean Architecture, MVVM, Repository Pattern
-Backend and APIs: REST APIs, Token-based Auth, Third-party API Integration
-Database: Firebase, MySQL, Firestore, Local Storage
-UI/UX: Material Design, Custom Animations, Pixel-perfect UI, Figma
-AI and GenAI Learning: LangChain, RAG, AI Agents, LangGraph, Generative AI, LLMs
-Tools: Git, GitHub, Vercel, CI/CD, Google Play Store, App Store
-Soft Skills: Team Leadership, Mentoring, Communication, Problem Solving
+**Professional Positioning:** Software Engineer | Generative AI | LLM Applications | RAG | AI Agents
 
-WORK EXPERIENCE:
+**Current Designation:** Software Engineer
 
-Company 1: Finva Tech Pvt Ltd
-Role: Senior Flutter Developer / Software Engineer
-Duration: March 2024 to Present
-Location: Bengaluru, Karnataka, On-site
-Current Job: Yes
-Responsibilities:
-- Built and shipped an AI-powered chatbot platform with Flutter and REST API with workspace management, custom prompt configuration, and citation fetching.
-- Delivered a fully configurable portfolio and risk management system for asset managers and hedge funds supporting MiFID, FINMA, and UCITS compliance.
-- Translated complex UI/UX wireframes into pixel-perfect responsive Flutter interfaces for Android and iOS.
-- Integrated token-based auth, secure API layers, and dark mode with smooth animations.
-- Collaborated directly with backend and AI engineers to wire frontend components to evolving APIs.
-- Contributed to architectural decisions to ensure scalability, security, and maintainability.
-- Mentored junior developers and provided technical guidance on Flutter best practices and clean architecture.
+**Current Company:** Finva Tech Pvt Ltd
 
-Company 2: Act T Connect
-Role: Flutter Developer
-Duration: July 2022 to March 2024
-Location: Jhansi, Uttar Pradesh, On-site
-Responsibilities:
-- Designed and launched 8+ production apps on Google Play Store across e-commerce, edtech, recruitment, and HR domains.
-- Built a vehicle auto-parts marketplace with make/model/year-based search and in-app checkout.
-- Delivered a geo-based tutor discovery platform connecting students with nearby educators.
-- Shipped a recruitment app with job discovery, resume upload, application tracking, and career analytics.
-- Developed a jewelry e-commerce app with product collections and secure payments.
-- Built an HR and payroll management app with attendance tracking and real-time location sharing.
+**Location:** Bengaluru, Karnataka, India
 
-Company 3: IBigDo Technologies
-Role: Junior Flutter Developer
-Duration: August 2020 to June 2022
-Location: Noida, Uttar Pradesh, On-site
-Responsibilities:
-- Contributed to development of cross-platform mobile applications using Flutter and Dart.
-- Collaborated with technical and design teams to translate requirements into working features.
-- Integrated third-party REST APIs for real-time data retrieval.
-- Wrote clean modular Dart code following team conventions.
+**Email:** manish.ag555@gmail.com
 
-PROJECTS:
+**Phone:** +91 70070 33600
 
-Project 1: AI Chatbot Platform
-Status: Featured Project
-Description: An enterprise-grade AI chatbot app with multi-workspace support, customizable prompts, conversation history, and source citation fetching. Built with Flutter, integrated with AI APIs, token-based auth, and full dark mode support.
-Tech Stack: Flutter, Dart, REST API, AI Integration, Riverpod, Token Auth
-Play Store: play.google.com/store/apps/details?id=com.finvatech.chatbot
-App Store: apps.apple.com/in/app/cubebot-pro/id6593685926
+**LinkedIn:** https://www.linkedin.com/in/manish-kumar-agrahari-18361a177/
 
-Project 2: Portfolio and Risk Management System
-Status: Featured Project
-Description: A configurable fintech app for asset managers, hedge funds, and family offices. Features real-time portfolio tracking, order management, risk analytics, MiFID/FINMA/UCITS compliance workflows.
-Tech Stack: Flutter, Dart, Fintech, REST API, Riverpod, Data Visualization
-Play Store: play.google.com/store/apps/details?id=com.finvatech.cubepms
+**GitHub:** https://github.com/manishAnaya
 
-Project 3: Recruitment and Career Platform
-Status: Featured Project
-Description: A job and internship discovery app with resume upload, one-tap applications and personalized career analytics. Rated 4.8 stars with 100+ downloads.
-Tech Stack: Flutter, Dart, REST API, Firebase, GetX
-Play Store: play.google.com/store/apps/details?id=com.atc.spires_app
+**Portfolio:** https://manish-portfolio-lake-delta.vercel.app/
 
-Project 4: HR and Payroll Management App
-Description: An employee management platform with real-time attendance tracking, location sharing, payroll processing, and HR workflows.
-Tech Stack: Flutter, Dart, REST API, GPS, Firebase
-Play Store: play.google.com/store/apps/details?id=com.atc.pinghr
+**Software Engineering Experience:** 4+ years
 
-Project 5: EdTech Tutor Discovery Platform
-Description: A geo-based platform bridging students and local educators. Students discover tutors by subject and location with ratings and reviews.
-Tech Stack: Flutter, Dart, REST API, Google Maps, Firebase
-Play Store: play.google.com/store/apps/details?id=com.atc.edunear
+**Production Applications:** 10+ applications
 
-Project 6: Auto Parts E-Commerce App
-Description: A shopping app for automotive enthusiasts supporting vehicle-specific part search by make, model, and year with secure in-app checkout.
-Tech Stack: Flutter, Dart, REST API, Razorpay, Firebase
-Play Store: play.google.com/store/apps/details?id=com.atc.newkaka
+## 2. PROFESSIONAL SUMMARY
 
-EDUCATION:
-Degree 1: Bachelor of Technology (B.Tech), SHIATS Prayagraj, Year 2015, Score 80%
-Degree 2: Intermediate 12th, DALIMSS Varanasi, Year 2011, Score 67%
-Degree 3: High School 10th, Swamy Satyanand SHS Vidyalaya Obra, Year 2009, Score 73%
+Manish Kumar Agrahari is an AI-focused Software Engineer with 4+ years of software development experience and a growing specialization in Generative AI, Large Language Models, Retrieval-Augmented Generation (RAG), and AI-powered application development.
 
-AI CERTIFICATIONS:
-1. Generative AI Certification from GUVI - Completed
-2. AI/ML Course from Scaler - Completed
-3. AI Engineering from OutSkill - Completed
-4. GenAI for Developers (LangChain, RAG, Agents) - In Progress
+He currently works at Finva Tech Pvt Ltd, where he contributes to the development of AI-powered products, including CubeBot Pro.
 
-OPEN TO WORK:
-Manish is open to exciting Flutter development opportunities especially roles involving AI-powered mobile applications. He is interested in combining Flutter expertise with Generative AI knowledge. He is also open to freelance collaborations, technical mentoring, and contributing to innovative startups in fintech, edtech, or AI space.
+His practical experience includes building document-processing workflows, text chunking, embedding generation, vector database operations, document retrieval, prompt engineering, and integrating Large Language Models into applications.
+
+He has hands-on experience with Python, LangChain, LangGraph, FastAPI, ChromaDB, FAISS, Hugging Face Embeddings, Groq, Google Gemini, OpenAI, and Cohere.
+
+In addition to professional AI product development, he has built and deployed personal Generative AI applications, including a RAG-powered Portfolio AI Assistant and document-based question-answering applications.
+
+His primary career focus is now Generative AI, LLM application development, RAG systems, AI agents, and Agentic AI.
+
+His previous Flutter and mobile application development experience provides a strong software engineering foundation for building complete, production-oriented AI applications.
+
+## 3. PRIMARY TECHNICAL SKILLS
+
+### Generative AI and LLMs
+- Generative AI
+- Large Language Models (LLMs)
+- LLM Application Development
+- Prompt Engineering
+- Context-based Question Answering
+- LLM Integration
+- Google Gemini
+- OpenAI
+- Groq
+
+### Retrieval-Augmented Generation (RAG)
+- RAG Architecture
+- Document Loading
+- PDF Processing
+- Text Chunking
+- Recursive Character Text Splitting
+- Embedding Generation
+- Vector Search
+- Semantic Retrieval
+- Context Retrieval
+- Retrieval-based Question Answering
+- RAG Pipelines
+
+### AI Frameworks and Orchestration
+- LangChain
+- LangGraph
+- LangChain Document Loaders
+- LangChain Text Splitters
+- RAG Chains
+- Prompt Templates
+- Graph State Management
+- Conditional Routing
+- Tool Calling
+- AI Agent Workflows
+
+### Vector Databases and Embeddings
+- ChromaDB
+- FAISS
+- Hugging Face Embeddings
+- Sentence Transformers
+- Cohere
+
+### Python and Backend Development
+- Python
+- FastAPI
+- REST APIs
+- Backend Integration
+- Streamlit
+
+### AI Deployment and Development Tools
+- Streamlit Cloud
+- Render
+- Vercel
+- Git
+- GitHub
+- Hugging Face
+
+### Supporting Software Engineering Skills
+- Flutter
+- Dart
+- Riverpod
+- GetX
+- REST API Integration
+- Firebase
+- Clean Architecture
+- Cross-platform Application Development
+
+## 4. PROFESSIONAL EXPERIENCE
+
+### Finva Tech Pvt Ltd
+
+**Designation:** Software Engineer  
+**Duration:** March 2024 – Present  
+**Location:** Bengaluru, Karnataka, India
+
+#### AI Product Development – CubeBot Pro
+
+Manish contributes to CubeBot Pro, an AI-powered chatbot and document intelligence platform.
+
+His contributions include:
+
+1. Implementing document-loading and document-processing workflows.
+2. Splitting documents into smaller text chunks for downstream processing.
+3. Implementing embedding generation for document content.
+4. Working with vector database operations and document retrieval workflows.
+5. Designing prompts that combine retrieved document context with LLM responses.
+6. Integrating Google Gemini, OpenAI, and Groq models into AI-powered application functionality.
+7. Developing Flutter application interfaces for AI conversations, projects, and document workflows.
+8. Integrating REST APIs between frontend applications and backend AI services.
+
+#### Additional Software Engineering Contributions
+
+- Contributed to the development of fintech applications, including portfolio and risk management workflows.
+- Developed Flutter interfaces for Android and iOS applications.
+- Integrated REST APIs and token-based authentication.
+- Collaborated with backend and AI engineers on application integration.
+- Contributed to software architecture and application maintainability.
+
+### Act T Connect
+
+**Designation:** Flutter Developer  
+**Duration:** July 2022 – January 2024  
+**Location:** Jhansi, Uttar Pradesh, India
+
+Worked on production cross-platform applications across recruitment, HR, education, and e-commerce domains.
+
+Key contributions included:
+
+- Developing production Flutter applications.
+- Integrating REST APIs and third-party services.
+- Building recruitment and job discovery workflows.
+- Implementing location-based tutor discovery.
+- Developing e-commerce and automotive marketplace features.
+- Building employee management and attendance functionality.
+
+This experience established a strong foundation in software engineering, application architecture, API integration, and production application development.
+
+## 5. GENERATIVE AI PROJECTS
+
+### Project 1: Personal Portfolio AI Assistant
+
+**Category:** Personal Generative AI Project
+
+**Architecture:** Retrieval-Augmented Generation (RAG)
+
+**Backend Deployment:** Render
+
+**Portfolio Website:** https://manish-portfolio-lake-delta.vercel.app/
+
+#### Description
+
+An AI-powered assistant integrated into Manish's personal portfolio website.
+
+The assistant uses a Retrieval-Augmented Generation architecture to retrieve relevant information from portfolio knowledge documents and generate answers to visitor questions.
+
+Visitors can ask questions about Manish's professional background, skills, work experience, AI projects, and technical expertise.
+
+#### Technologies
+
+- Python
+- LangChain
+- FastAPI
+- ChromaDB
+- Hugging Face Embeddings
+- Groq
+- Cohere
+- RAG
+- Render
+- Vercel
+
+### Project 2: RAG Chatbot – PDF Question Answering
+
+**Category:** Generative AI Application
+
+**Deployment Platform:** Streamlit Cloud
+
+#### Description
+
+A document-based question-answering application that allows users to upload PDF documents and ask questions about their content.
+
+The application loads PDF documents, extracts and splits text into chunks, generates embeddings, stores document representations in a vector database, and retrieves relevant context for answering questions using an LLM.
+
+#### Key Concepts Implemented
+
+- PDF document loading
+- Document processing
+- Recursive text splitting
+- Embedding generation
+- Vector database storage
+- Similarity-based retrieval
+- RAG prompt templates
+- LLM-powered question answering
+
+#### Technologies
+
+- Python
+- LangChain
+- PyPDFLoader
+- RecursiveCharacterTextSplitter
+- Hugging Face Embeddings
+- FAISS
+- ChromaDB
+- Groq
+- Streamlit
+
+### Project 3: LangGraph Agent Workflow
+
+**Category:** AI Agent Development
+
+#### Description
+
+A graph-based AI workflow implemented using LangGraph.
+
+The project demonstrates how to manage application state, process messages, execute tools, and control workflow transitions using conditional routing.
+
+#### Key Concepts Implemented
+
+- LangGraph state management
+- Message handling
+- Graph nodes and edges
+- Conditional routing
+- Tool calling
+- LLM integration
+- Agent workflow orchestration
+
+#### Technologies
+
+- Python
+- LangChain
+- LangGraph
+- LLMs
+- Tool Calling
+
+### Project 4: CubeBot Pro – AI Chatbot Platform
+
+**Category:** Professional AI Product
+
+**Company:** Finva Tech Pvt Ltd
+
+**Role:** Software Engineer
+
+**Play Store:** https://play.google.com/store/apps/details?id=com.finvatech.chatbot
+
+**App Store:** https://apps.apple.com/in/app/cubebot-pro/id6593685926
+
+#### Description
+
+CubeBot Pro is an AI-powered chatbot and document intelligence platform.
+
+Manish contributes to its development, focusing on document processing, embedding generation, retrieval workflows, prompt design, LLM integration, and Flutter application development.
+
+#### Personal Contributions
+
+- Document loading and processing.
+- Text chunking.
+- Embedding generation.
+- Vector database operations.
+- Retrieval workflows.
+- Prompt engineering for document-grounded answers.
+- Google Gemini integration.
+- OpenAI integration.
+- Groq integration.
+- Flutter application interfaces.
+- REST API integration.
+
+#### Technologies
+
+Flutter, Dart, Python, Generative AI, LLMs, RAG, Embeddings, Vector Databases, Google Gemini, OpenAI, Groq, REST APIs.
+
+## 6. OTHER PROFESSIONAL PROJECTS
+
+Manish has also contributed to several production Flutter applications.
+
+### Portfolio and Risk Management System
+
+A fintech application for asset managers, hedge funds, and family offices, supporting portfolio management, reporting, and risk-related workflows.
+
+**Technologies:** Flutter, Dart, REST APIs, Riverpod, Fintech.
+
+**Play Store:** https://play.google.com/store/apps/details?id=com.finvatech.cubepms
+
+### Recruitment and Career Platform
+
+A job and internship discovery application with resume uploads and application tracking.
+
+**Technologies:** Flutter, Dart, Firebase, REST APIs, GetX.
+
+**Play Store:** https://play.google.com/store/apps/details?id=com.atc.spires_app
+
+### HR and Payroll Management App
+
+An employee management application with attendance tracking and location-sharing features.
+
+**Technologies:** Flutter, Dart, REST APIs, Firebase, GPS.
+
+**Play Store:** https://play.google.com/store/apps/details?id=com.atc.pinghr
+
+### EdTech Tutor Discovery Platform
+
+A location-based application connecting students with nearby tutors.
+
+**Technologies:** Flutter, Dart, Google Maps, Firebase, REST APIs.
+
+**Play Store:** https://play.google.com/store/apps/details?id=com.atc.edunear
+
+### Auto Parts E-Commerce App
+
+An automotive marketplace with vehicle-specific product discovery and checkout functionality.
+
+**Technologies:** Flutter, Dart, Razorpay, Firebase, REST APIs.
+
+**Play Store:** https://play.google.com/store/apps/details?id=com.atc.newkaka
+
+## 7. EDUCATION
+
+**Bachelor of Technology (B.Tech)**  
+SHIATS, Prayagraj – 2015  
+Score: 80%
+
+**Intermediate (12th)**  
+DALIMSS, Varanasi – 2011  
+Score: 67%
+
+**High School (10th)**  
+Swamy Satyanand SHS Vidyalaya, Obra – 2009  
+Score: 73%
+
+## 8. AI CERTIFICATIONS AND CONTINUOUS LEARNING
+
+1. Generative AI Certification – GUVI (Completed).
+2. AI/ML Course – Scaler (Completed).
+3. AI Engineering – OutSkill (Completed).
+4. GenAI for Developers: LangChain, RAG, and Agents (In Progress).
+
+Manish is continuously expanding his knowledge of Generative AI, Python, LLM applications, retrieval systems, LangChain, LangGraph, and Agentic AI.
+
+## 9. CAREER OBJECTIVE
+
+Manish is primarily focused on building a career in Generative AI and LLM application development.
+
+He is interested in opportunities such as:
+
+- Generative AI Engineer
+- Applied AI Engineer
+- LLM Application Engineer
+- AI Engineer
+- RAG Engineer
+- AI Product Engineer
+- Python Developer – Generative AI
+- AI Agent Developer
+
+His areas of interest include building RAG pipelines, document intelligence applications, LLM-powered products, AI agents, and intelligent applications using Python and modern AI frameworks.
+
+He is particularly interested in combining his software engineering experience with practical AI development to create scalable, useful, real-world AI products.
+
+He is also open to freelance AI development projects and collaborations involving Generative AI, RAG, and LLM-powered applications.
