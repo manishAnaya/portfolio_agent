@@ -1,17 +1,16 @@
 import os
 import time
-import cohere
 from fastapi import FastAPI, Request, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, SecretStr
+from pydantic import BaseModel
 from dotenv import load_dotenv
 from langchain_groq import ChatGroq
 from langchain_core.messages import SystemMessage, HumanMessage
-from langchain_cohere.embeddings import CohereEmbeddings
 from langchain_chroma.vectorstores import Chroma
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.document_loaders import TextLoader
 from llm_judge import judge_input
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
 
 # Load environment variables from .env file
 load_dotenv()
@@ -129,76 +128,63 @@ def check_output(response: str) -> str:
 print("Loading embeddings...")
 
 # Embedding model used for semantic search
-cohere_api_key = os.getenv("COHERE_API_KEY")
-if not cohere_api_key:
-    raise RuntimeError("COHERE_API_KEY is not configured")
+gemini_api_key = os.getenv("GEMINI_API_KEY")
 
-embedding = CohereEmbeddings(
-    model="embed-english-light-v3.0",
-    cohere_api_key=cohere_api_key,
+if not gemini_api_key:
+    raise RuntimeError("GEMINI_API_KEY is not configured")
+
+embedding = GoogleGenerativeAIEmbeddings(
+    model="gemini-embedding-001",
+    api_key=gemini_api_key,
+    output_dimensionality=768
 )
 
-# print("Loading Vector DB...")
+print("Loading Vector DB...")
 
-# # Load existing vector DB if already created
-# if os.path.exists("./ai_db"):
+# Load existing vector DB if already created
+if os.path.exists("./ai_db"):
 
-#     vectorstore = Chroma(
-#         persist_directory="./ai_db",
-#         embedding_function=embedding
-#     )
+    vectorstore = Chroma(
+        persist_directory="./ai_db",
+        embedding_function=embedding
+    )
 
-# else:
-#     # Load portfolio data text file
-#     loader = TextLoader(
-#         "manish_data.txt",
-#         encoding="utf-8"
-#     )
+else:
+    # Load portfolio data text file
+    loader = TextLoader(
+        "manish_data.txt",
+        encoding="utf-8"
+    )
 
-#     documents = loader.load()
+    documents = loader.load()
 
-#     # Split large text into smaller chunks
-#     splitter = RecursiveCharacterTextSplitter(
-#         chunk_size=500,
-#         chunk_overlap=100
-#     )
+    # Split large text into smaller chunks
+    splitter = RecursiveCharacterTextSplitter(
+        chunk_size=500,
+        chunk_overlap=100
+    )
 
-#     chunks = splitter.split_documents(documents)
+    chunks = splitter.split_documents(documents)
 
-#     # Create and store embeddings
-#     vectorstore = Chroma.from_documents(
-#         documents=chunks,
-#         embedding=embedding,
-#         persist_directory="./ai_db"
-#     )
-
-# print("Loading LLM...")
-
-# # Groq LLM configuration
-# llm = ChatGroq(
-#     model="openai/gpt-oss-120b",
-#     temperature=0.7
-# )
-
-# # Store conversation history by session
-# conversation_sessions = {}
-
-# # Number of previous messages to remember
-# WINDOW_SIZE = 6
-
-print("Skipping Vector DB initialization for debugging...")
-
-vectorstore = None
+    # Create and store embeddings
+    vectorstore = Chroma.from_documents(
+        documents=chunks,
+        embedding=embedding,
+        persist_directory="./ai_db"
+    )
 
 print("Loading LLM...")
 
+# Groq LLM configuration
 llm = ChatGroq(
     model="openai/gpt-oss-120b",
     temperature=0.7
 )
 
+# Store conversation history by session
 conversation_sessions = {}
 
+# Number of previous messages to remember
 WINDOW_SIZE = 6
 
 
@@ -354,72 +340,3 @@ async def clear_session(session_id: str):
     return {
         "status": "Session cleared!"
     }
-
-import httpx
-
-@app.get("/debug/cohere")
-async def debug_cohere():
-
-    api_key = os.getenv("COHERE_API_KEY")
-
-    payload = {
-        "model": "embed-english-light-v3.0",
-        "input_type": "search_query",
-        "texts": ["Testing Cohere directly from Render"],
-        "embedding_types": ["float"]
-    }
-
-    try:
-        response = httpx.post(
-            "https://api.cohere.com/v2/embed",
-            headers={
-                "Authorization": f"Bearer {api_key}",
-                "Content-Type": "application/json"
-            },
-            json=payload,
-            timeout=30
-        )
-
-        return {
-            "status": response.status_code,
-            "content_type": response.headers.get("content-type"),
-            "server": response.headers.get("server"),
-            "response": response.text[:500]
-        }
-
-    except Exception as e:
-        return {
-            "error": type(e).__name__,
-            "message": str(e)
-        }
-
-@app.get("/debug/network")
-async def debug_network():
-    import httpx
-
-    urls = [
-        "https://api.cohere.com",
-        "https://www.google.com",
-    ]
-
-    results = {}
-
-    async with httpx.AsyncClient() as client:
-        for url in urls:
-            try:
-                response = await client.get(
-                    url,
-                    timeout=15
-                )
-
-                results[url] = {
-                    "status": response.status_code,
-                    "content_type": response.headers.get(
-                        "content-type"
-                    )
-                }
-
-            except Exception as e:
-                results[url] = str(e)
-
-    return results
