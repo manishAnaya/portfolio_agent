@@ -1,25 +1,49 @@
-# Virtual Environment
-venv/
 
-# Vector Database
-my_db/
-chroma_db/
-
-# API Keys - NEVER push this!
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
 
 # Python cache
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
+*.py[cod]
+*$py.class
 
-# OS files
-.DS_Store
-Thumbs.db
+# Virtual environments
+.venv/
+venv/
+env/
 
-# IDE files
+# IDE and editor
 .vscode/
 .idea/
 
-test.py
+# ChromaDB / Vector Database
+ai_db/
+chroma_db/
+
+# Logs
+*.log
+logs/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Test and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Build files
+build/
+dist/
+*.egg-info/
+
+# Temporary files
+*.tmp
+*.bak

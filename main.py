@@ -1,8 +1,9 @@
 import os
 import time
+import cohere
 from fastapi import FastAPI, Request, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, SecretStr
 from dotenv import load_dotenv
 from langchain_groq import ChatGroq
 from langchain_core.messages import SystemMessage, HumanMessage
@@ -125,15 +126,19 @@ def check_output(response: str) -> str:
     return response
 
 
-print("🧠 Loading embeddings...")
+print("Loading embeddings...")
 
 # Embedding model used for semantic search
+cohere_api_key = os.getenv("COHERE_API_KEY")
+if not cohere_api_key:
+    raise RuntimeError("COHERE_API_KEY is not configured")
+
 embedding = CohereEmbeddings(
     model="embed-english-light-v3.0",
-    cohere_api_key=os.getenv("COHERE_API_KEY")
+    cohere_api_key=cohere_api_key,
 )
 
-print("💾 Loading Vector DB...")
+print("Loading Vector DB...")
 
 # Load existing vector DB if already created
 if os.path.exists("./ai_db"):
@@ -167,7 +172,7 @@ else:
         persist_directory="./ai_db"
     )
 
-print("🤖 Loading LLM...")
+print("Loading LLM...")
 
 # Groq LLM configuration
 llm = ChatGroq(
@@ -198,7 +203,7 @@ async def root():
 async def ask(body: Question, request: Request):
 
     # Get user IP and apply rate limit
-    client_ip = request.client.host
+    client_ip = request.client.host if request.client else "unknown"
     check_rate_limit(client_ip)
 
     # Validate user input
@@ -296,7 +301,12 @@ async def ask(body: Question, request: Request):
     response = llm.invoke(messages)
 
     # Final safety check on response
-    safe_response = check_output(response.content)
+    response_text = (
+        response.content
+        if isinstance(response.content, str)
+        else str(response.content)
+    )
+    safe_response = check_output(response_text)
 
     # Save conversation history
     history.append(
