@@ -1,24 +1,14 @@
-import os
-from dotenv import load_dotenv
-from langchain_google_genai import GoogleGenerativeAIEmbeddings
+from langchain_community.embeddings import FastEmbedEmbeddings
 
-load_dotenv()
-
-embedding = GoogleGenerativeAIEmbeddings(
-    model="gemini-embedding-001",
-    google_api_key=os.getenv("GEMINI_API_KEY"),
-    output_dimensionality=768
+embedding = FastEmbedEmbeddings(
+    model_name="BAAI/bge-small-en-v1.5",
+    batch_size=16,
+    threads=2
 )
 
-query_vector = embedding.embed_query(
-    "Manish is a Senior Flutter and AI Engineer"
+query = embedding.embed_query(
+    "Manish is an AI Engineer"
 )
 
-document_vectors = embedding.embed_documents([
-    "Manish has experience in Flutter development.",
-    "Manish works with LangChain and RAG."
-])
-
-print("Gemini embedding successful!")
-print("Query dimensions:", len(query_vector))
-print("Document dimensions:", len(document_vectors[0]))
+print("Embedding successful!")
+print("Dimensions:", len(query))

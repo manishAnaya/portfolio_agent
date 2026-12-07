@@ -10,7 +10,7 @@ from langchain_chroma.vectorstores import Chroma
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.document_loaders import TextLoader
 from llm_judge import judge_input
-from langchain_google_genai import GoogleGenerativeAIEmbeddings
+from langchain_community.embeddings import FastEmbedEmbeddings
 
 # Load environment variables from .env file
 load_dotenv()
@@ -127,16 +127,10 @@ def check_output(response: str) -> str:
 
 print("Loading embeddings...")
 
-# Embedding model used for semantic search
-gemini_api_key = os.getenv("GEMINI_API_KEY")
-
-if not gemini_api_key:
-    raise RuntimeError("GEMINI_API_KEY is not configured")
-
-embedding = GoogleGenerativeAIEmbeddings(
-    model="gemini-embedding-001",
-    api_key=gemini_api_key,
-    output_dimensionality=768
+embedding = FastEmbedEmbeddings(
+    model_name="BAAI/bge-small-en-v1.5",
+    batch_size=16,
+    threads=2
 )
 
 print("Loading Vector DB...")
