@@ -138,52 +138,67 @@ embedding = CohereEmbeddings(
     cohere_api_key=cohere_api_key,
 )
 
-print("Loading Vector DB...")
+# print("Loading Vector DB...")
 
-# Load existing vector DB if already created
-if os.path.exists("./ai_db"):
+# # Load existing vector DB if already created
+# if os.path.exists("./ai_db"):
 
-    vectorstore = Chroma(
-        persist_directory="./ai_db",
-        embedding_function=embedding
-    )
+#     vectorstore = Chroma(
+#         persist_directory="./ai_db",
+#         embedding_function=embedding
+#     )
 
-else:
-    # Load portfolio data text file
-    loader = TextLoader(
-        "manish_data.txt",
-        encoding="utf-8"
-    )
+# else:
+#     # Load portfolio data text file
+#     loader = TextLoader(
+#         "manish_data.txt",
+#         encoding="utf-8"
+#     )
 
-    documents = loader.load()
+#     documents = loader.load()
 
-    # Split large text into smaller chunks
-    splitter = RecursiveCharacterTextSplitter(
-        chunk_size=500,
-        chunk_overlap=100
-    )
+#     # Split large text into smaller chunks
+#     splitter = RecursiveCharacterTextSplitter(
+#         chunk_size=500,
+#         chunk_overlap=100
+#     )
 
-    chunks = splitter.split_documents(documents)
+#     chunks = splitter.split_documents(documents)
 
-    # Create and store embeddings
-    vectorstore = Chroma.from_documents(
-        documents=chunks,
-        embedding=embedding,
-        persist_directory="./ai_db"
-    )
+#     # Create and store embeddings
+#     vectorstore = Chroma.from_documents(
+#         documents=chunks,
+#         embedding=embedding,
+#         persist_directory="./ai_db"
+#     )
+
+# print("Loading LLM...")
+
+# # Groq LLM configuration
+# llm = ChatGroq(
+#     model="openai/gpt-oss-120b",
+#     temperature=0.7
+# )
+
+# # Store conversation history by session
+# conversation_sessions = {}
+
+# # Number of previous messages to remember
+# WINDOW_SIZE = 6
+
+print("Skipping Vector DB initialization for debugging...")
+
+vectorstore = None
 
 print("Loading LLM...")
 
-# Groq LLM configuration
 llm = ChatGroq(
     model="openai/gpt-oss-120b",
     temperature=0.7
 )
 
-# Store conversation history by session
 conversation_sessions = {}
 
-# Number of previous messages to remember
 WINDOW_SIZE = 6
 
 
@@ -339,3 +354,24 @@ async def clear_session(session_id: str):
     return {
         "status": "Session cleared!"
     }
+
+@app.get("/debug/cohere")
+async def debug_cohere():
+
+    try:
+        test_vector = embedding.embed_query(
+            "Testing Cohere API from Render"
+        )
+
+        return {
+            "status": "success",
+            "message": "Cohere is working on Render",
+            "dimensions": len(test_vector)
+        }
+
+    except Exception as e:
+        return {
+            "status": "failed",
+            "error_type": type(e).__name__,
+            "error": str(e)[:500]
+        }

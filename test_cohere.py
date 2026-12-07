@@ -1,26 +1,26 @@
 import os
-import cohere
 from dotenv import load_dotenv
+from langchain_cohere import CohereEmbeddings
 
-load_dotenv(override=True)
+load_dotenv()
 
 api_key = os.getenv("COHERE_API_KEY")
 
 print("Key loaded:", bool(api_key))
 print("Key prefix:", api_key[:8] if api_key else None)
+print("Key length:", len(api_key) if api_key else 0)
 
-client = cohere.ClientV2(api_key=api_key)
+embedding = CohereEmbeddings(
+    model="embed-english-light-v3.0",
+    cohere_api_key=api_key
+)
 
 try:
-    response = client.embed(
-        texts=["Manish is an AI Engineer"],
-        model="embed-english-light-v3.0",
-        input_type="search_query",
-        embedding_types=["float"]
-    )
+    vector = embedding.embed_query("Testing Cohere from Render")
 
-    print("Cohere API working!")
-    print("Embedding dimensions:", len(response.embeddings.float[0]))
+    print("SUCCESS")
+    print("Dimensions:", len(vector))
 
 except Exception as e:
-    print("Cohere API Error:", type(e).__name__, str(e))
+    print("FAILED:", type(e).__name__)
+    print("ERROR:", str(e))
