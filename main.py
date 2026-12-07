@@ -355,23 +355,40 @@ async def clear_session(session_id: str):
         "status": "Session cleared!"
     }
 
+import httpx
+
 @app.get("/debug/cohere")
 async def debug_cohere():
 
+    api_key = os.getenv("COHERE_API_KEY")
+
+    payload = {
+        "model": "embed-english-light-v3.0",
+        "input_type": "search_query",
+        "texts": ["Testing Cohere directly from Render"],
+        "embedding_types": ["float"]
+    }
+
     try:
-        test_vector = embedding.embed_query(
-            "Testing Cohere API from Render"
+        response = httpx.post(
+            "https://api.cohere.com/v2/embed",
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json"
+            },
+            json=payload,
+            timeout=30
         )
 
         return {
-            "status": "success",
-            "message": "Cohere is working on Render",
-            "dimensions": len(test_vector)
+            "status": response.status_code,
+            "content_type": response.headers.get("content-type"),
+            "server": response.headers.get("server"),
+            "response": response.text[:500]
         }
 
     except Exception as e:
         return {
-            "status": "failed",
-            "error_type": type(e).__name__,
-            "error": str(e)[:500]
+            "error": type(e).__name__,
+            "message": str(e)
         }
