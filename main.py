@@ -392,3 +392,34 @@ async def debug_cohere():
             "error": type(e).__name__,
             "message": str(e)
         }
+
+@app.get("/debug/network")
+async def debug_network():
+    import httpx
+
+    urls = [
+        "https://api.cohere.com",
+        "https://www.google.com",
+    ]
+
+    results = {}
+
+    async with httpx.AsyncClient() as client:
+        for url in urls:
+            try:
+                response = await client.get(
+                    url,
+                    timeout=15
+                )
+
+                results[url] = {
+                    "status": response.status_code,
+                    "content_type": response.headers.get(
+                        "content-type"
+                    )
+                }
+
+            except Exception as e:
+                results[url] = str(e)
+
+    return results
